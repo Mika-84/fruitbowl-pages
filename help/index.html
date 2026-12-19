@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fruitbowl help</title>
+<meta name="claude:search" content="An interactive user manual for Fruitbowl, a family organizer app for iPhone, iPad and Apple Watch. Tap the screens of a phone mock-up to see where things are, then search or browse step-by-step guides in English or German. Covers calendar, shopping, chores, meals, sharing, connected families, kid devices, the kitchen display and Fruitbowl Plus. A help centre and support page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff8e8,#15171d);--bg2:light-dark(#e8f4ff,#1b2230);--card:light-dark(#ffffff,#232733);
+--ink:light-dark(#1d2027,#eef1f6);--soft:light-dark(#5d6573,#a9b1bf);--line:light-dark(#efe4cf,#323847);
+--acc:light-dark(#e2583f,#ff8a73);--accbg:light-dark(#ffe6de,#3a2621);--mint:light-dark(#e6f8ee,#1d2e26);--plus:light-dark(#8a5a00,#ffcf70);--plusbg:light-dark(#fff1cc,#3a3020)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:linear-gradient(180deg,var(--bg) 0,var(--bg2) 760px,var(--bg2));background-attachment:scroll;color:var(--ink);font:16.5px/1.55 Nunito,system-ui,-apple-system,sans-serif;overflow-x:clip}
+a{color:var(--acc)}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+header.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between;padding:14px max(5vw,16px);max-width:1280px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px}
+.brand svg{width:34px;height:34px;color:var(--acc)}
+.lang{display:flex;background:var(--card);border-radius:999px;padding:4px;border:1px solid var(--line)}
+.lang button{border:0;background:none;font:inherit;font-weight:700;color:var(--soft);padding:8px 16px;border-radius:999px;cursor:pointer;min-height:40px}
+.lang button[aria-pressed=true]{background:var(--acc);color:#fff}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+h1{font-size:clamp(34px,5.4vw,52px);line-height:1.05;margin:0 0 12px;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(26px,3.4vw,34px);line-height:1.1;margin:0 0 8px;font-weight:800}
+.lead{font-size:18px;color:var(--soft);max-width:60ch;margin:0 0 20px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+.search{position:relative;max-width:520px}
+.search input{width:100%;font:inherit;font-size:17px;padding:14px 16px 14px 46px;border-radius:16px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:52px}
+.search svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chips a{background:var(--card);border:1px solid var(--line);padding:8px 14px;border-radius:999px;text-decoration:none;color:var(--ink);font-weight:700;font-size:15px}
+/* phone explorer */
+.explore{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center}
+@media(max-width:520px){.explore{grid-template-columns:minmax(0,1fr)}}
+.phone{width:min(290px,78vw);aspect-ratio:9/19;background:#1d2027;border-radius:44px;padding:11px;box-shadow:0 24px 50px -20px rgba(80,50,20,.45);margin:0 auto}
+.screen{height:100%;border-radius:34px;overflow:hidden;background:linear-gradient(180deg,#fff8e8,#e8f4ff);display:flex;flex-direction:column;color:#1d2027;position:relative}
+.sb{display:flex;justify-content:space-between;padding:10px 22px 0;font-size:12px;font-weight:800}
+.tb{display:flex;justify-content:flex-end;gap:6px;padding:6px 12px 0}
+.hot{border:0;background:none;cursor:pointer;color:#e2583f;border-radius:10px;padding:5px;display:grid;place-items:center;position:relative}
+.hot svg{width:19px;height:19px}
+.hot[aria-pressed=true]{background:#ffe0d6}
+.hot.pulse::after{content:"";position:absolute;inset:0;border-radius:10px;border:1.5px solid #e2583f;animation:p 2.2s infinite}
+@keyframes p{0%{opacity:.9;transform:scale(.9)}100%{opacity:0;transform:scale(1.3)}}
+@media(prefers-reduced-motion:reduce){.hot.pulse::after{animation:none;opacity:.6}}
+.st{font-size:22px;font-weight:800;padding:2px 16px 6px}
+.sc{flex:1;padding:0 12px;display:flex;flex-direction:column;gap:7px;overflow:hidden}
+.mc{background:#fff;border-radius:14px;padding:8px 10px;font-size:12px;line-height:1.35;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.mc b{font-size:12.5px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:1px}
+.tabs{display:flex;justify-content:space-around;background:rgba(255,255,255,.85);margin:8px;border-radius:24px;padding:5px 4px}
+.tabs button{flex:1;border:0;background:none;font:inherit;font-size:9.5px;font-weight:700;color:#6b7280;display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 0;border-radius:16px;cursor:pointer}
+.tabs button svg{width:19px;height:19px}
+.tabs button[aria-pressed=true]{color:#e2583f;background:#ffeae3}
+.info{background:var(--card);border-radius:22px;padding:20px 22px;border:1px solid var(--line)}
+.info .k{font-size:14px;font-weight:800;color:var(--acc);margin:0 0 2px}
+.info h3{margin:0 0 6px;font-size:22px;line-height:1.15}
+.info p{margin:0 0 10px}
+.info ul{margin:0;padding-inline-start:20px}
+.info li{margin:3px 0}
+.hint{font-size:14px;color:var(--soft);margin-top:10px}
+/* guides */
+.nav{display:flex;gap:8px;overflow-x:auto;padding:10px 0 12px;scrollbar-width:thin}
+.nav a{flex:none;text-decoration:none;font-weight:800;color:var(--ink);background:var(--card);border:1px solid var(--line);padding:8px 14px;border-radius:999px;font-size:15px}
+@media(min-width:900px){.navbar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg2) 92%,transparent);backdrop-filter:blur(8px)}}
+.cat{margin:30px 0 0}
+.cat>h2{display:flex;align-items:center;gap:10px}
+.cat>p{color:var(--soft);margin:0 0 12px;max-width:70ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:12px;align-items:start}
+details.g{background:var(--card);border-radius:18px;border:1px solid var(--line)}
+details.g>summary{list-style:none;cursor:pointer;padding:15px 18px;display:flex;gap:10px;align-items:center;font-weight:800;font-size:17px;min-height:52px}
+details.g>summary::-webkit-details-marker{display:none}
+details.g>summary::after{content:"";margin-left:auto;flex:none;width:10px;height:10px;border-right:2.5px solid var(--soft);border-bottom:2.5px solid var(--soft);transform:rotate(45deg);transition:transform .2s}
+details.g[open]>summary::after{transform:rotate(-135deg)}
+.badge{flex:none;font-size:12.5px;font-weight:800;padding:2px 9px;border-radius:999px;background:var(--plusbg);color:var(--plus)}
+.body{padding:0 18px 16px}
+.body p{margin:0 0 10px}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:0 0 10px}
+ol.steps li{counter-increment:s;position:relative;padding:3px 0 7px 38px}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:2px;width:26px;height:26px;border-radius:50%;background:var(--accbg);color:var(--acc);font-weight:800;font-size:14px;display:grid;place-items:center}
+.path{display:inline;background:var(--mint);border-radius:8px;padding:1px 7px;font-weight:700;white-space:normal}
+.tip{background:var(--bg);border-radius:12px;padding:10px 12px;font-size:15px;margin:8px 0 0}
+.tip b{color:var(--acc)}
+.share{border:0;background:none;color:var(--soft);font:inherit;font-size:14px;cursor:pointer;padding:6px 0;text-decoration:underline}
+.none{display:none;background:var(--card);border-radius:18px;padding:18px;margin-top:20px}
+mark{background:var(--plusbg);color:inherit;border-radius:3px}
+.plusband{background:var(--card);border-top:1px solid var(--line)}
+.plusgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin-top:16px}
+.price{border-radius:18px;padding:18px;background:var(--bg)}
+.price b{display:block;font-size:30px;line-height:1.1}
+.price span{color:var(--soft)}
+footer{padding:28px max(5vw,16px) 48px;color:var(--soft);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 22px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 11h18a9 9 0 0 1-18 0Z"/><circle cx="9" cy="8" r="2.5"/><circle cx="14.5" cy="7.5" r="2.5"/><path d="M12 5c0-1.5 1-2.5 2-3"/></svg><span data-t="brand">Fruitbowl help</span></div>
+  <div class="lang" role="group" aria-label="Language"><button id="l-en" type="button" aria-pressed="true">English</button><button id="l-de" type="button" aria-pressed="false">Deutsch</button></div>
+</header>
+
+<section class="band" style="padding-top:8px">
+  <div class="wrap hero">
+    <div>
+      <h1 data-t="h1">Everything your family needs, and where to find it</h1>
+      <p class="lead" data-t="lead">Tap around the phone to see what each screen does, or search the guides below.</p>
+      <div class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" autocomplete="off" aria-label="Search the guides" placeholder="Search, e.g. timetable, pickup, kitchen">
+      </div>
+      <div class="chips" id="popular"></div>
+    </div>
+    <div class="explore">
+      <div class="phone" aria-label="Fruitbowl on iPhone">
+        <div class="screen">
+          <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+          <div class="tb" id="tb"></div>
+          <div class="st" id="st"></div>
+          <div class="sc" id="sc"></div>
+          <div class="tabs" id="tabs"></div>
+        </div>
+      </div>
+      <div class="info" id="info" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<div class="navbar"><div class="wrap" style="padding:0 max(5vw,16px)"><nav class="nav" id="nav" aria-label="Topics"></nav></div></div>
+
+<main class="band" style="padding-top:6px">
+  <div class="wrap" id="guides"></div>
+  <div class="wrap"><div class="none" id="none"></div></div>
+</main>
+
+<section class="band plusband" id="plus-info">
+  <div class="wrap">
+    <h2 data-t="plusH">Free, or Plus for the whole family</h2>
+    <p class="lead" data-t="plusLead">The calendar, shared lists, chores, school timetables and sharing with your family are free. Plus adds the extras below. One purchase covers everyone in the family, and nothing your family made is ever locked when Plus ends.</p>
+    <div class="plusgrid" id="plusgrid"></div>
+    <p class="hint" data-t="plusNote">Every new family gets Plus free for 60 days, plus 30 more days when a second grown-up joins. Prices are the German list prices; the App Store shows yours.</p>
+  </div>
+</section>
+
+<footer><div class="wrap">
+  <span data-t="foot1">Questions or ideas? Family → About & privacy → Product improvement in the app, or write to mika84-dev@outlook.com</span>
+  <a href="https://mika-84.github.io/fruitbowl-pages/privacy/" data-t="foot2">Privacy policy</a>
+</div></footer>
+
+<script>
+{
+const IC={
+sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+cal:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+cart:'<circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.5 12h12l2-8H6"/>',
+seal:'<path d="M12 2l2.4 2.2 3.2-.4.6 3.2 2.8 1.6-1.3 3 1.3 3-2.8 1.6-.6 3.2-3.2-.4L12 22l-2.4-2.2-3.2.4-.6-3.2L3 15.4l1.3-3L3 9.4l2.8-1.6.6-3.2 3.2.4Z"/><path d="m8.5 12 2.3 2.3 4.7-4.6"/>',
+fork:'<path d="M6 2v8a2 2 0 0 0 4 0V2M8 10v12M17 22V2c-2.5 1.5-3.5 4-3.5 7.5S15 13 17 13"/>',
+tray:'<path d="M3 14h5l1.5 3h5L16 14h5v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M12 3v9M8.5 8.5 12 12l3.5-3.5"/>',
+msg:'<path d="M4 4h16v11H9l-5 4Z"/>',
+tv:'<rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8"/>',
+fam:'<circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20c0-3.5 2.7-6 6-6s6 2.5 6 6M14 20c0-2.7 1.4-4.8 3-5 2 0 4 2 4 5"/>',
+gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/>'
+};
+const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg>`;
+
+/* ---------- interface text ---------- */
+const UI={
+en:{brand:"Fruitbowl help",h1:"Everything your family needs, and where to find it",lead:"Tap around the phone to see what each screen does, or search the guides below.",
+ph:"Search, e.g. timetable, pickup, kitchen",plusH:"Free, or Plus for the whole family",
+plusLead:"The calendar, shared lists, chores, school timetables and sharing with your family are free. Plus adds the extras below. One purchase covers everyone in the family, and nothing your family made is ever locked when Plus ends.",
+plusNote:"Every new family gets Plus free for 60 days, plus 30 more days when a second grown-up joins. Prices are the German list prices; the App Store shows yours.",
+foot1:"Questions or ideas? Family → About & privacy → Product improvement in the app, or write to mika84-dev@outlook.com",foot2:"Privacy policy",
+none:"Nothing found. Try another word, or write to mika84-dev@outlook.com and we'll add a guide.",
+copy:"Copy link to this guide",copied:"Link copied",tapHint:"The pulsing buttons are worth a tap. Each one opens a guide below.",open:"Open the guide",
+popular:"Popular",plus:"Plus",year:"a year",month:"a month",once:"once, for good",
+prices:[["€24.99","Yearly"],["€2.99","Monthly"],["€59.99","Lifetime"]]},
+de:{brand:"Fruitbowl Hilfe",h1:"Alles, was deine Familie braucht, und wo du es findest",lead:"Tippe auf das Handy, um zu sehen, was jeder Bildschirm kann, oder durchsuche die Anleitungen unten.",
+ph:"Suchen, z. B. Stundenplan, abholen, Küche",plusH:"Kostenlos, oder Plus für die ganze Familie",
+plusLead:"Kalender, gemeinsame Listen, Aufgaben, Stundenpläne und das Teilen mit deiner Familie sind kostenlos. Plus bringt die Extras unten. Ein Kauf gilt für alle in der Familie, und nichts, was deine Familie angelegt hat, wird gesperrt, wenn Plus endet.",
+plusNote:"Jede neue Familie hat Plus 60 Tage kostenlos, dazu 30 Tage mehr, sobald ein zweiter Erwachsener dabei ist. Die Preise sind die deutschen Listenpreise; der App Store zeigt deine.",
+foot1:"Fragen oder Ideen? Familie → Über die App & Datenschutz → Produktverbesserung in der App, oder schreib an mika84-dev@outlook.com",foot2:"Datenschutzerklärung",
+none:"Nichts gefunden. Versuch ein anderes Wort, oder schreib an mika84-dev@outlook.com, dann ergänzen wir eine Anleitung.",
+copy:"Link zu dieser Anleitung kopieren",copied:"Link kopiert",tapHint:"Die pulsierenden Knöpfe lohnen einen Tipp. Jeder öffnet eine Anleitung unten.",open:"Zur Anleitung",
+popular:"Beliebt",plus:"Plus",year:"pro Jahr",month:"pro Monat",once:"einmalig, für immer",
+prices:[["24,99 €","Jährlich"],["2,99 €","Monatlich"],["59,99 €","Dauerhaft"]]}
+};
+const PLUSLIST={
+en:["Leave times, pickups and the fastest route","Timeline, Now & Next, Who's driving, Free time","Outside people such as grandparents or the nanny","Contest, meals, grocery budget and event costs","Apple Watch, widgets and the kitchen display all day","Unlimited reading of messages and timetable photos (3 a month free)","Keep in sync with your work calendar","Reminders for the whole family"],
+de:["Losfahrzeiten, Abholungen und die schnellste Route","Zeitleiste, Jetzt & gleich, Wer fährt, Freie Zeit","Außenstehende wie Großeltern oder die Nanny","Wettbewerb, Essen, Einkaufsbudget und Terminkosten","Apple Watch, Widgets und die Küchenanzeige den ganzen Tag","Unbegrenztes Lesen von Nachrichten und Stundenplanfotos (3 im Monat frei)","Mit dem Arbeitskalender abgleichen","Erinnerungen für die ganze Familie"]};
+
+/* ---------- phone explorer ---------- */
+const TABS=[["today","sun"],["calendar","cal"],["shopping","cart"],["chores","seal"],["meals","fork"]];
+const TOP=[["inbox","tray"],["message","msg"],["kitchen","tv"],["family","fam"]];
+const SPOT={
+en:{
+today:{k:"Tab",t:"Today",n:"Today",p:"Your family's day at a glance.",l:["Today's and tomorrow's events, with who's driving and when to leave","Chores due and your own to-dos","Tonight's dinner, the shopping list and this week's contest"],g:"first-steps",
+ s:[["Leo · Football","<span class=dot style=background:#3b82f6></span>16:30 · Dad drives · leave 16:10"],["Ella · Piano","<span class=dot style=background:#ec4899></span>17:15 · Mum"],["Chores","2 of 5 done"],["🍽️ Lasagne","Tom cooks"]]},
+calendar:{k:"Tab",t:"Calendar",n:"Calendar",p:"One shared calendar, a colour per person.",l:["Tap + to add an event; it starts with its type","Long-press + to pick from or import your other calendars","Tap the month to jump back to today","Views… opens Timeline, Who's driving and Free time"],g:"add-event",
+ s:[["Mo 14","<span class=dot style=background:#3b82f6></span>Football 16:30"],["Tu 15","<span class=dot style=background:#ec4899></span>Piano 17:15"],["We 16","<span class=dot style=background:#22c55e></span>Dentist 10:00 · Mum"],["Th 17","🏆 Tennis tournament"]]},
+shopping:{k:"Tab",t:"Shopping",n:"Shopping",p:"The family's list, sorted the way you walk through the shop.",l:["Type an item; the category is guessed (also in German)","Tick it into the cart","Done shopping… records what the trip cost"],g:"shopping",
+ s:[["🥛 Dairy","Milk · Yoghurt"],["🍎 Fruit & veg","Apples · Carrots"],["🍞 Bakery","Rolls"],["In the cart","Pasta ✓"]]},
+chores:{k:"Tab",t:"Chores",n:"Chores",p:"Jobs that come round, to-dos, and the weekly contest.",l:["Daily, weekly or monthly chores per person, with points","My to-dos: private, or shared with chosen people","The contest runs Sunday 6 pm to Sunday 6 pm"],g:"chores",
+ s:[["This week's contest 🏆","Ella 42 ⭐ · Leo 38 ⭐"],["Empty the dishwasher","Leo · daily · 5 points"],["Feed the cat","Ella · daily"],["My to-dos","Call the swimming club"]]},
+meals:{k:"Tab",t:"Meals",n:"Meals",p:"A week of dinners and who cooks.",l:["Add a dinner with its ingredients","One tap puts what's missing on the shopping list"],g:"meals",
+ s:[["Monday","Lasagne · Tom"],["Tuesday","Fish sticks · Anna"],["Wednesday","Pancakes"],["🛒","Put this week's ingredients on the shopping list"]]},
+inbox:{k:"Button on Today",t:"Family inbox",p:"Paste a school email or club message and Fruitbowl finds the dates and to-dos. Invitations and answers from connected families land here too, with a red count.",g:"inbox"},
+message:{k:"Button on Today",t:"Send a message",p:"A short note to one person or everyone, for example \"Pick up bread on the way\". It shows on their phone and in the kid view.",g:"messages"},
+kitchen:{k:"Button on Today",t:"Kitchen display",p:"A bright full-screen board for an iPad on the fridge: clock, today, chores to tick, dinner and the contest.",g:"kitchen"},
+family:{k:"Button on Today",t:"Family",p:"People, outside people, connected families, sharing, places and emergency info. Settings sit at the bottom: Plus, event types, school and holidays, displays, this device, General, then Help. On iPad it's in the sidebar.",g:"first-steps"}},
+de:{
+today:{k:"Tab",t:"Heute",n:"Heute",p:"Der Tag deiner Familie auf einen Blick.",l:["Termine von heute und morgen, mit wer fährt und wann ihr losmüsst","Fällige Aufgaben und deine eigenen To-dos","Das Abendessen, die Einkaufsliste und der Wettbewerb der Woche"],g:"first-steps",
+ s:[["Leo · Fußball","<span class=dot style=background:#3b82f6></span>16:30 · Papa fährt · los 16:10"],["Ella · Klavier","<span class=dot style=background:#ec4899></span>17:15 · Mama"],["Aufgaben","2 von 5 erledigt"],["🍽️ Lasagne","Tom kocht"]]},
+calendar:{k:"Tab",t:"Kalender",n:"Kalender",p:"Ein gemeinsamer Kalender, eine Farbe pro Person.",l:["Tippe auf +, um einen Termin anzulegen; er beginnt mit seiner Art","Halte + gedrückt, um aus deinen Kalendern zu wählen oder sie zu übernehmen","Tippe auf den Monat, um zu heute zu springen","Ansichten… öffnet Zeitleiste, Wer fährt und Freie Zeit"],g:"add-event",
+ s:[["Mo 14","<span class=dot style=background:#3b82f6></span>Fußball 16:30"],["Di 15","<span class=dot style=background:#ec4899></span>Klavier 17:15"],["Mi 16","<span class=dot style=background:#22c55e></span>Zahnarzt 10:00 · Mama"],["Do 17","🏆 Tennisturnier"]]},
+shopping:{k:"Tab",t:"Einkauf",n:"Einkauf",p:"Die Liste der Familie, sortiert wie dein Weg durch den Laden.",l:["Tippe einen Artikel ein; die Abteilung wird erraten","Hak ihn in den Wagen","Einkauf fertig … merkt sich, was der Einkauf gekostet hat"],g:"shopping",
+ s:[["🥛 Milchprodukte","Milch · Joghurt"],["🍎 Obst & Gemüse","Äpfel · Karotten"],["🍞 Bäckerei","Brötchen"],["Im Wagen","Nudeln ✓"]]},
+chores:{k:"Tab",t:"Aufgaben",n:"Aufgaben",p:"Wiederkehrende Aufgaben, To-dos und der Wettbewerb der Woche.",l:["Tägliche, wöchentliche oder monatliche Aufgaben pro Person, mit Punkten","Meine To-dos: privat oder mit ausgewählten Personen geteilt","Der Wettbewerb läuft von Sonntag 18 Uhr bis Sonntag 18 Uhr"],g:"chores",
+ s:[["Wettbewerb dieser Woche 🏆","Ella 42 ⭐ · Leo 38 ⭐"],["Spülmaschine ausräumen","Leo · täglich · 5 Punkte"],["Katze füttern","Ella · täglich"],["Meine To-dos","Schwimmverein anrufen"]]},
+meals:{k:"Tab",t:"Essen",n:"Essen",p:"Eine Woche Abendessen, und wer kocht.",l:["Leg ein Essen mit seinen Zutaten an","Ein Tipp setzt, was fehlt, auf die Einkaufsliste"],g:"meals",
+ s:[["Montag","Lasagne · Tom"],["Dienstag","Fischstäbchen · Anna"],["Mittwoch","Pfannkuchen"],["🛒","Zutaten der Woche auf die Einkaufsliste"]]},
+inbox:{k:"Knopf auf Heute",t:"Familien-Posteingang",p:"Füg eine Mail der Schule oder des Vereins ein, und Fruitbowl findet Termine und To-dos. Einladungen und Antworten verbundener Familien landen auch hier, mit roter Zahl.",g:"inbox"},
+message:{k:"Knopf auf Heute",t:"Nachricht senden",p:"Eine kurze Nachricht an eine Person oder alle, zum Beispiel „Bring bitte Brot mit“. Sie erscheint auf deren Handy und in der Kinderansicht.",g:"messages"},
+kitchen:{k:"Knopf auf Heute",t:"Küchenanzeige",p:"Eine helle Vollbild-Tafel für ein iPad am Kühlschrank: Uhr, heute, Aufgaben zum Abhaken, Abendessen und Wettbewerb.",g:"kitchen"},
+family:{k:"Knopf auf Heute",t:"Familie",p:"Personen, Außenstehende, verbundene Familien, Teilen, Orte und Notfall-Infos. Unten folgen die Einstellungen: Plus, Terminarten, Schule & Ferien, Anzeigen, dieses Gerät, Allgemein, dann Hilfe. Auf dem iPad in der Seitenleiste.",g:"first-steps"}}};
+
+/* ---------- guides ---------- */
+// p(...) marks a tap path in the app.
+const p=s=>`<span class="path">${s}</span>`;
+const CATS=[
+["start",{en:["Getting started","Five minutes to a working family."],de:["Erste Schritte","In fünf Minuten zur fertigen Familie."]}],
+["calendar",{en:["Calendar and getting there","Events, types, leave times and pickups."],de:["Kalender und Wege","Termine, Terminarten, Losfahrzeiten und Abholungen."]}],
+["school",{en:["School","Timetables, holidays and days off."],de:["Schule","Stundenpläne, Ferien und freie Tage."]}],
+["home",{en:["Lists and home","Shopping, meals, chores, the contest and money."],de:["Listen und Zuhause","Einkauf, Essen, Aufgaben, Wettbewerb und Geld."]}],
+["people",{en:["People and other families","Who sees what, inside and outside your family."],de:["Personen und andere Familien","Wer was sieht, in deiner Familie und außerhalb."]}],
+["devices",{en:["Devices","Kids' phones, the kitchen iPad, Apple Watch, widgets and Siri."],de:["Geräte","Kinderhandys, das Küchen-iPad, Apple Watch, Widgets und Siri."]}],
+["help",{en:["Plus, privacy and help","Purchases, deleted things and what to do when something's off."],de:["Plus, Datenschutz und Hilfe","Käufe, Gelöschtes und was tun, wenn etwas nicht stimmt."]}]];
+
+const G=[
+// ---------- start
+{id:"first-steps",c:"start",pop:1,
+en:["Start your family",`<ol class=steps><li>Open Fruitbowl and tap ${p("Set up your family")} on Today.</li><li>Tap ${p("Add a person")} for everyone, kids without a phone too. Pick a colour and an emoji: the colour marks their events everywhere.</li><li>Mark kids as <b>Kid</b>. Kids get a simple view on their own device.</li><li>Want to look around first? Tap ${p("Try it with a demo family")}. You can remove it later.</li></ol><p class=tip><b>Tip:</b> Already keep appointments in Outlook, Google or iCloud? On the welcome screen, ${p("Import from your calendars")} brings them in.</p>`,"welcome setup begin demo"],
+de:["Deine Familie anlegen",`<ol class=steps><li>Öffne Fruitbowl und tippe auf Heute auf ${p("Familie einrichten")}.</li><li>Tippe für alle auf ${p("Person hinzufügen")}, auch für Kinder ohne Handy. Wähle Farbe und Emoji: Die Farbe markiert überall ihre Termine.</li><li>Markiere Kinder als <b>Kind</b>. Kinder bekommen auf ihrem eigenen Gerät eine einfache Ansicht.</li><li>Erst mal umschauen? Tippe auf ${p("Mit einer Beispielfamilie ausprobieren")}. Du kannst sie später entfernen.</li></ol><p class=tip><b>Tipp:</b> Termine liegen schon in Outlook, Google oder iCloud? Auf dem Willkommensbildschirm holt ${p("Aus deinen Kalendern übernehmen")} sie herein.</p>`,"willkommen einrichten anfangen beispiel"]},
+{id:"share",c:"start",pop:1,
+en:["Invite your family",`<ol class=steps><li>Go to ${p("Family › Sharing & invitations")} and tap ${p("Share with my family")}.</li><li>Tap ${p("Send invitation link")} and send it by Messages, WhatsApp or mail. Up to 8 people can join.</li><li>The other person installs Fruitbowl, opens the link and confirms ${p("Join this family")}.</li><li>On their phone they choose who they are. You confirm it under ${p("Family › Requests")}.</li></ol><p>To invite one particular person, open them in ${p("Family")} and tap <b>Invite</b> with their name.</p><p class=tip><b>Good to know:</b> Joining replaces what was on the other phone with your family. Everything syncs through iCloud; nobody needs an account.</p>`,"invite join share partner wife husband icloud link"],
+de:["Familie einladen",`<ol class=steps><li>Geh zu ${p("Familie › Teilen & Einladungen")} und tippe auf ${p("Mit meiner Familie teilen")}.</li><li>Tippe auf ${p("Einladungslink senden")} und schick ihn per Nachrichten, WhatsApp oder Mail. Bis zu 8 Personen können beitreten.</li><li>Die andere Person installiert Fruitbowl, öffnet den Link und bestätigt ${p("Dieser Familie beitreten")}.</li><li>Auf ihrem Handy wählt sie, wer sie ist. Du bestätigst das unter ${p("Familie › Anfragen")}.</li></ol><p>Um eine bestimmte Person einzuladen, öffne sie unter ${p("Familie")} und tippe auf „<i>Name</i> einladen“.</p><p class=tip><b>Gut zu wissen:</b> Beitreten ersetzt, was auf dem anderen Handy war, durch deine Familie. Alles läuft über iCloud; niemand braucht ein Konto.</p>`,"einladen beitreten teilen partner frau mann icloud link"]},
+{id:"this-device",c:"start",
+en:["Tell Fruitbowl whose phone this is",`<p>Handovers, reminders and messages arrive on the right phone only when Fruitbowl knows who you are.</p><ol class=steps><li>Open ${p("Family › This device")} (under Settings, near the bottom).</li><li>Pick yourself under ${p("This device belongs to")}.</li><li>The family's organizer confirms it once under ${p("Family › Requests")}.</li></ol><p>"Me" then shows next to your name in the family list.</p>`,"me who am i identity my phone"],
+de:["Sag Fruitbowl, wem das Handy gehört",`<p>Übergaben, Erinnerungen und Nachrichten kommen nur dann auf dem richtigen Handy an, wenn Fruitbowl weiß, wer du bist.</p><ol class=steps><li>Öffne ${p("Familie › Dieses Gerät")} (unten bei den Einstellungen).</li><li>Wähle dich unter ${p("Dieses Gerät gehört")}.</li><li>Der Organisator der Familie bestätigt das einmal unter ${p("Familie › Anfragen")}.</li></ol><p>Danach steht „Ich“ neben deinem Namen in der Familienliste.</p>`,"ich wer bin ich identität mein handy"]},
+{id:"in-app-guides",c:"start",
+en:["Step-by-step guides in the app",`<p>Fruitbowl can walk you through the usual first tasks on your own phone: it opens each screen and rings the button to tap next.</p><ol class=steps><li>Open ${p("Family › Help › Guides")}.</li><li>Pick a topic: set up your family, invite your partner, save your home and places, add an event, chores, a school timetable, your work calendar, another family, a kid's phone, the kitchen iPad or the week's dinners.</li><li>Follow the card at the bottom. ${p("Skip this step")} moves on, × ends the guide.</li></ol><p>${p("Quick tour")} in the same place shows the five welcome cards again.</p>`,"tour walkthrough tutorial help onboarding guide"],
+de:["Schritt-für-Schritt-Hilfen in der App",`<p>Fruitbowl führt dich auf deinem eigenen Handy durch die üblichen ersten Schritte: Es öffnet jeden Bildschirm und markiert, worauf du als Nächstes tippst.</p><ol class=steps><li>Öffne ${p("Familie › Hilfe › Schritt für Schritt")}.</li><li>Wähle ein Thema: Familie einrichten, Partner einladen, Zuhause und Orte speichern, Termin anlegen, Aufgaben, Stundenplan, Arbeitskalender, andere Familie, Kinderhandy, Küchen-iPad oder das Abendessen der Woche.</li><li>Folge der Karte unten. ${p("Schritt überspringen")} geht weiter, × beendet die Hilfe.</li></ol><p>${p("Kurze Tour")} an derselben Stelle zeigt die fünf Willkommenskarten noch einmal.</p>`,"tour anleitung einführung hilfe rundgang"]},
+// ---------- calendar
+{id:"add-event",c:"calendar",pop:1,
+en:["Add an event",`<ol class=steps><li>In ${p("Calendar")}, tap <b>+</b>.</li><li>Choose the type first, for example Sports practice or Doctor. The type fills in the usual length, place, people and what to bring.</li><li>Under ${p("Who")}, tick who it's for and who's driving.</li><li>Need more? Switch on ${p("What to bring")}, ${p("Notes")}, ${p("Add cost")} or open ${p("More options")} for repeats.</li><li>Tap <b>Save</b>.</li></ol><p>Changing a repeating event asks: ${p("Only this event")}, ${p("This and all following")} or ${p("All events")}.</p><p class=tip><b>Tip:</b> Turn your iPhone sideways for the whole week in colour-coded columns.</p>`,"new appointment termin repeat weekly create"],
+de:["Termin anlegen",`<ol class=steps><li>Tippe im ${p("Kalender")} auf <b>+</b>.</li><li>Wähle zuerst die Art, zum Beispiel Training oder Arzt. Die Art füllt die übliche Dauer, den Ort, die Personen und was mit muss aus.</li><li>Hake unter ${p("Wer")} an, für wen er ist und wer fährt.</li><li>Mehr nötig? Schalte ${p("Was mit muss")}, ${p("Notizen")}, ${p("Kosten hinzufügen")} ein oder öffne ${p("Weitere Angaben")} für Wiederholungen.</li><li>Tippe auf <b>Sichern</b>.</li></ol><p>Beim Ändern eines wiederkehrenden Termins fragt Fruitbowl: ${p("Nur diesen Termin")}, ${p("Diesen und alle folgenden")} oder ${p("Alle Termine")}.</p><p class=tip><b>Tipp:</b> Dreh dein iPhone quer, dann siehst du die ganze Woche in farbigen Spalten.</p>`,"neu termin wiederholen wöchentlich anlegen"]},
+{id:"event-types",c:"calendar",
+en:["Make your own event types",`<p>Event types save typing: football practice always lasts 90 minutes, at the same pitch, with the same bag.</p><ol class=steps><li>Open ${p("Family › Event types")}.</li><li>Edit a starter type or add your own with emoji, length, place, people, driver, points and what to bring.</li><li>For a sport, pick it from the list (about 50) so tournaments know how results work.</li></ol>`,"template category football swimming birthday"],
+de:["Eigene Terminarten",`<p>Terminarten sparen Tipparbeit: Fußballtraining dauert immer 90 Minuten, am selben Platz, mit derselben Tasche.</p><ol class=steps><li>Öffne ${p("Familie › Terminarten")}.</li><li>Bearbeite eine Vorlage oder leg eine eigene an, mit Emoji, Dauer, Ort, Personen, Fahrer, Punkten und was mit muss.</li><li>Bei Sport wähl die Sportart aus der Liste (etwa 50), damit Turniere wissen, wie Ergebnisse zählen.</li></ol>`,"vorlage kategorie fußball schwimmen geburtstag"]},
+{id:"bring",c:"calendar",
+en:["What to bring and who's taking them",`<ol class=steps><li>Tap an event to open it.</li><li>Under ${p("Who's driving")}, pick the person. They get a notification and reminders the evening before and an hour before, with what's still unpacked.</li><li>Tick items under ${p("What to bring")} as you pack. Ticks start fresh for each week.</li><li>Tap ${p("Save as a list for next time")} to reuse the list.</li><li>Afterwards, ${p("Mark as done")} gives the driver contest points.</li></ol>`,"pack bag handover driver notification checklist"],
+de:["Was mit muss, und wer hinbringt",`<ol class=steps><li>Tippe auf einen Termin, um ihn zu öffnen.</li><li>Wähle unter ${p("Wer fährt")} die Person. Sie bekommt eine Mitteilung und Erinnerungen am Vorabend und eine Stunde vorher, mit dem, was noch nicht gepackt ist.</li><li>Hake unter ${p("Was mit muss")} ab, was gepackt ist. Die Haken starten jede Woche neu.</li><li>Tippe auf ${p("Als Liste fürs nächste Mal speichern")}, um die Liste wiederzuverwenden.</li><li>Danach gibt ${p("Als erledigt markieren")} dem Fahrer Wettbewerbspunkte.</li></ol>`,"packen tasche übergabe fahrer mitteilung checkliste"]},
+{id:"leave",c:"calendar",plus:1,pop:1,
+en:["Leave times and pickups",`<p>Give an event an address and Fruitbowl works out when to leave, with current traffic, and shows "Leave by 16:10" on Today, the kitchen display and the Watch.</p><ol class=steps><li>Set your homes once in ${p("Family › Places")}. Where each grown-up usually starts (work, Grandpa's house) is in their own profile.</li><li>In the event, switch on ${p("Start place and spare time")}. ${p("Start from")} is where the trip begins and the kids are; add minutes to arrive early.</li><li>${p("Pick someone up on the way")} adds a stop. Fruitbowl finds the quickest order.</li><li>A driver who starts somewhere else gets their own, earlier leave time.</li></ol><p class=tip><b>Tip:</b> Someone away on a trip is greyed out as driver, with the reason.</p>`,"traffic route maps drive pick up carpool time to leave"],
+de:["Losfahrzeiten und Abholungen",`<p>Gib einem Termin eine Adresse, und Fruitbowl rechnet mit aktuellem Verkehr aus, wann ihr losmüsst, und zeigt „Losfahren 16:10“ auf Heute, der Küchenanzeige und der Watch.</p><ol class=steps><li>Leg einmal eure Zuhause unter ${p("Familie › Orte")} fest. Wo jeder Erwachsene meist startet (Arbeit, Opas Haus), steht in seinem Profil.</li><li>Schalte im Termin ${p("Startort und Puffer")} ein. ${p("Start bei")} ist, wo die Fahrt beginnt und die Kinder sind; füge Minuten hinzu, um früher da zu sein.</li><li>${p("Unterwegs jemanden abholen")} fügt einen Halt hinzu. Fruitbowl findet die schnellste Reihenfolge.</li><li>Wer woanders startet, bekommt seine eigene, frühere Losfahrzeit.</li></ol><p class=tip><b>Tipp:</b> Wer verreist ist, erscheint als Fahrer ausgegraut, mit Grund.</p>`,"verkehr route karte fahren abholen fahrgemeinschaft"]},
+{id:"views",c:"calendar",plus:1,
+en:["More calendar views",`<p>Tap ${p("Views…")} at the top of the calendar for:</p><ul><li><b>Timeline</b>: everyone's day side by side.</li><li><b>All together</b>: one list for the whole family.</li><li><b>Now & Next</b>: what's on right now and what comes next.</li><li><b>Who's driving</b>: every trip and its driver.</li><li><b>Free time</b>: gaps when everyone is free.</li></ul><p>Choose which views each device shows under ${p("Views…")}.</p>`,"timeline overview free slot drivers"],
+de:["Weitere Kalenderansichten",`<p>Tippe oben im Kalender auf ${p("Ansichten…")} für:</p><ul><li><b>Zeitleiste</b>: der Tag aller nebeneinander.</li><li><b>Alle zusammen</b>: eine Liste für die ganze Familie.</li><li><b>Jetzt & gleich</b>: was gerade läuft und was als Nächstes kommt.</li><li><b>Wer fährt</b>: jede Fahrt und ihr Fahrer.</li><li><b>Freie Zeit</b>: Lücken, in denen alle frei sind.</li></ul><p>Welche Ansichten ein Gerät zeigt, wählst du unter ${p("Ansichten…")}.</p>`,"zeitleiste überblick lücke fahrer"]},
+{id:"import",c:"calendar",pop:1,
+en:["Bring in Outlook, Google or iCloud calendars",`<ol class=steps><li>In ${p("Calendar")}, touch and hold <b>+</b> and tap ${p("Import from your calendars")}.</li><li>Choose the calendars on this iPhone, sign in to Microsoft or Google (read-only), or paste a calendar link (.ics).</li><li>Per calendar, take all events, only ones with <b>#fb</b> in the title or notes, or everything as "Busy". Choose for whom and as which type.</li><li>Check the preview and pick <b>Import once</b>, or <b>Keep in sync</b> (Plus) so new, moved and cancelled appointments follow by themselves.</li></ol><p class=tip><b>Quick way:</b> the same menu has ${p("Pick from my calendars")} for single events, or share an invitation (.ics) from Mail to Fruitbowl.</p>`,"outlook google exchange work calendar ics subscribe sync"],
+de:["Outlook-, Google- oder iCloud-Kalender übernehmen",`<ol class=steps><li>Halte im ${p("Kalender")} <b>+</b> gedrückt und tippe auf ${p("Aus deinen Kalendern übernehmen")}.</li><li>Wähle die Kalender auf diesem iPhone, melde dich bei Microsoft oder Google an (nur lesen), oder füge einen Kalenderlink (.ics) ein.</li><li>Pro Kalender: alle Termine, nur die mit <b>#fb</b> im Titel oder in den Notizen, oder alles als „Beschäftigt“. Wähle, für wen und als welche Art.</li><li>Prüf die Vorschau und wähle <b>Einmal übernehmen</b> oder <b>Abgleichen</b> (Plus), dann folgen neue, verschobene und abgesagte Termine von selbst.</li></ol><p class=tip><b>Schneller:</b> Im selben Menü holt ${p("Aus meinen Kalendern wählen")} einzelne Termine, oder teile eine Einladung (.ics) aus Mail mit Fruitbowl.</p>`,"outlook google exchange arbeit kalender ics abonnieren abgleich"]},
+{id:"wall",c:"calendar",
+en:["Show the week on a wall display",`<p>Fruitbowl can copy your events into a calendar that a Skylight, Hearth, DAKboard or any calendar app shows.</p><ol class=steps><li>Open ${p("Family › Displays › Show on a wall display")}.</li><li>Choose one "Fruitbowl" calendar or one per person, in your iCloud or Google account.</li><li>Fruitbowl keeps the last week and the next 90 days up to date, with driver, place and what to bring in the notes.</li></ol>`,"skylight dakboard frame export"],
+de:["Die Woche auf einem Wand-Display",`<p>Fruitbowl kann eure Termine in einen Kalender kopieren, den ein Skylight, Hearth, DAKboard oder jede Kalender-App zeigt.</p><ol class=steps><li>Öffne ${p("Familie › Anzeigen › Auf einem Wand-Display zeigen")}.</li><li>Wähle einen „Fruitbowl“-Kalender oder einen pro Person, in deinem iCloud- oder Google-Konto.</li><li>Fruitbowl hält die letzte Woche und die nächsten 90 Tage aktuell, mit Fahrer, Ort und was mit muss in den Notizen.</li></ol>`,"skylight dakboard rahmen export"]},
+{id:"tournaments",c:"calendar",
+en:["Tournaments and results",`<ol class=steps><li>Add an event of type Tournament and pick the sport.</li><li>After the event, open it and enter the matches (goals, sets, times) or the final place.</li><li>Fruitbowl works out won, drawn or lost and adds points to the weekly contest. Set the points under ${p("Chores › Tournament points")}.</li></ol>`,"match score sets tennis football place podium"],
+de:["Turniere und Ergebnisse",`<ol class=steps><li>Leg einen Termin der Art Turnier an und wähle die Sportart.</li><li>Öffne ihn danach und trag die Spiele ein (Tore, Sätze, Zeiten) oder die Platzierung.</li><li>Fruitbowl ermittelt Sieg, Unentschieden oder Niederlage und gibt Punkte für den Wettbewerb. Die Punkte legst du unter ${p("Aufgaben › Turnierpunkte")} fest.</li></ol>`,"spiel ergebnis sätze tennis fußball platz podium"]},
+{id:"stays",c:"calendar",
+en:["Trips, sleepovers and \"away\"",`<ol class=steps><li>Open the person in ${p("Family")} and add a stay: where, from when to when, and with whom. Kids always say with whom (family, a friend, school trip, team trip).</li><li>Choose ${p("Away / out of town")} for business trips. Fruitbowl then won't suggest them as a driver.</li><li>Stays show as bars across the calendar days.</li></ol>`,"holiday trip business travel grandma sleepover away"],
+de:["Reisen, Übernachtungen und „weg“",`<ol class=steps><li>Öffne die Person unter ${p("Familie")} und füg einen Aufenthalt hinzu: wo, von wann bis wann und mit wem. Kinder sagen immer, mit wem (Familie, Freund, Klassenfahrt, Mannschaftsfahrt).</li><li>Wähle ${p("Weg / verreist")} für Dienstreisen. Dann schlägt Fruitbowl die Person nicht als Fahrer vor.</li><li>Aufenthalte erscheinen als Balken über die Kalendertage.</li></ol>`,"urlaub reise dienstreise oma übernachtung verreist"]},
+// ---------- school
+{id:"timetable",c:"school",pop:1,
+en:["Add a school timetable",`<ol class=steps><li>Open ${p("Family › School & holidays")} and tap your child.</li><li>Tap ${p("Import")} and choose ${p("Photo of the timetable")}, a PDF, a ${p("Calendar link (e.g. WebUntis)")} or ${p("Type or paste it")}.</li><li>Fruitbowl reads it on your phone. Check the classes: tap one to leave it out.</li><li>Tap <b>Add</b>. Fix single classes later, including room, teacher and A/B weeks.</li><li>Choose ${p("One school block")} ("School 8:00 – 13:15") or ${p("Each class")} for each person.</li></ol><p class=tip><b>WebUntis:</b> Profile → Share → Subscribe to calendar, copy the link, paste it in Fruitbowl.</p>`,"stundenplan classes untis photo ocr a b week"],
+de:["Stundenplan hinzufügen",`<ol class=steps><li>Öffne ${p("Familie › Schule & Ferien")} und tippe auf dein Kind.</li><li>Tippe auf ${p("Importieren")} und wähle ${p("Foto vom Stundenplan")}, ein PDF, einen ${p("Kalender-Link (z. B. WebUntis)")} oder ${p("Eintippen oder einfügen")}.</li><li>Fruitbowl liest ihn auf deinem Handy. Prüf die Stunden: Tipp auf eine, um sie wegzulassen.</li><li>Tippe auf <b>Hinzufügen</b>. Einzelne Stunden mit Raum, Lehrer und A/B-Wochen kannst du später ändern.</li><li>Wähle pro Person ${p("Ein Schulblock")} („Schule 8:00 – 13:15“) oder ${p("Jede Stunde")}.</li></ol><p class=tip><b>WebUntis:</b> Profil → Teilen → Kalender abonnieren, Link kopieren, in Fruitbowl einfügen.</p>`,"stundenplan unterricht untis foto a b woche"]},
+{id:"holidays",c:"school",
+en:["Holidays, days off and vacations",`<ol class=steps><li>Public holidays load by themselves for your country.</li><li>In ${p("Family › School & holidays")}, choose your state to add school holidays too.</li><li>Paste the school's calendar link under "School's own days off" for bridge days and staff days, or import the school-year calendar as a PDF or photo.</li><li>Tap ${p("Add a family vacation")} for your own time off, for everyone or some people.</li></ol><p>Classes pause by themselves on all these days.</p>`,"ferien feiertag brückentag vacation state bundesland"],
+de:["Ferien, freie Tage und Urlaub",`<ol class=steps><li>Feiertage für dein Land laden von selbst.</li><li>Wähle unter ${p("Familie › Schule & Ferien")} dein Bundesland, dann kommen die Schulferien dazu.</li><li>Füg den Kalenderlink der Schule unter „Freie Tage der Schule“ ein, für Brückentage und pädagogische Tage, oder importiere den Jahresplan als PDF oder Foto.</li><li>Tippe auf ${p("Familienurlaub hinzufügen")} für eure eigenen freien Tage, für alle oder einige.</li></ol><p>An all diesen Tagen pausiert der Unterricht von selbst.</p>`,"ferien feiertag brückentag urlaub bundesland"]},
+// ---------- home
+{id:"shopping",c:"home",
+en:["Shop together",`<ol class=steps><li>In ${p("Shopping")}, type an item and tap +. Fruitbowl sorts it into its aisle, also in German ("Milch" goes to Dairy).</li><li>Tick things as they go in the cart. Everyone sees the same list at once.</li><li>At the till, tap ${p("Done shopping…")} and enter what you paid. Ticked items leave the list and the amount goes into the grocery budget.</li></ol><p class=tip><b>On the Watch:</b> tick items or add one by dictation.</p>`,"grocery list einkaufsliste supermarket"],
+de:["Gemeinsam einkaufen",`<ol class=steps><li>Tippe unter ${p("Einkauf")} einen Artikel ein und tippe auf +. Fruitbowl sortiert ihn in seine Abteilung.</li><li>Hake ab, was im Wagen liegt. Alle sehen sofort dieselbe Liste.</li><li>Tippe an der Kasse auf ${p("Einkauf fertig …")} und trag ein, was du bezahlt hast. Abgehakte Artikel verschwinden, der Betrag geht ins Einkaufsbudget.</li></ol><p class=tip><b>Auf der Watch:</b> Artikel abhaken oder per Diktat hinzufügen.</p>`,"einkaufsliste supermarkt lebensmittel"]},
+{id:"meals",c:"home",plus:1,
+en:["Plan the week's dinners",`<ol class=steps><li>In ${p("Meals")}, tap a day and add the dinner, its ingredients and who cooks.</li><li>Tap ${p("Put this week's ingredients on the shopping list")}. Tick what you need; things already on the list are merged.</li></ol>`,"dinner recipe cook menu essen"],
+de:["Abendessen der Woche planen",`<ol class=steps><li>Tippe unter ${p("Essen")} auf einen Tag und trag das Abendessen, seine Zutaten und wer kocht ein.</li><li>Tippe auf ${p("Zutaten der Woche auf die Einkaufsliste")}. Hake an, was fehlt; was schon auf der Liste steht, wird zusammengeführt.</li></ol>`,"abendessen rezept kochen menü"]},
+{id:"chores",c:"home",pop:1,
+en:["Chores and to-dos",`<ol class=steps><li>In ${p("Chores")}, tap ${p("New chore")}: what, for whom, how often (daily, weekdays, weekly, every two weeks, monthly) and how many points.</li><li>Tick it when it's done. Points go into this week's contest.</li><li>${p("My to-dos")} are your own: keep one private (only in your iCloud) or share it with chosen people, give it a due date, or hand it to someone.</li></ol>`,"jobs tasks housework to do list points"],
+de:["Aufgaben und To-dos",`<ol class=steps><li>Tippe unter ${p("Aufgaben")} auf ${p("Neue Aufgabe")}: was, für wen, wie oft (täglich, werktags, wöchentlich, alle zwei Wochen, monatlich) und wie viele Punkte.</li><li>Hak sie ab, wenn sie erledigt ist. Die Punkte zählen für den Wettbewerb der Woche.</li><li>${p("Meine To-dos")} gehören dir: privat (nur in deinem iCloud) oder mit ausgewählten Personen geteilt, mit Fälligkeit, oder an jemanden übergeben.</li></ol>`,"haushalt pflichten liste punkte"]},
+{id:"contest",c:"home",plus:1,
+en:["The weekly contest",`<p>Everyone earns points, parents too: for chores, for driving to events, for tournaments and shared to-dos. The week runs from Sunday 6 pm to Sunday 6 pm, then the winner is celebrated on every device.</p><ol class=steps><li>Set prizes, streaks and handicaps for younger kids under ${p("Chores › Prize, streaks and handicaps")}.</li><li>Events earn points when you switch on ${p("Add points")} in the event form. Event types with points fill it in.</li></ol>`,"points leaderboard winner prize wettbewerb"],
+de:["Der Wettbewerb der Woche",`<p>Alle sammeln Punkte, Eltern auch: für Aufgaben, Fahrten zu Terminen, Turniere und geteilte To-dos. Die Woche läuft von Sonntag 18 Uhr bis Sonntag 18 Uhr, dann wird der Sieger auf allen Geräten gefeiert.</p><ol class=steps><li>Preise, Serien und Vorsprung für Jüngere legst du unter ${p("Aufgaben › Preis, Serien und Vorsprung")} fest.</li><li>Termine bringen Punkte, wenn du im Terminformular ${p("Punkte vergeben")} einschaltest. Terminarten mit Punkten füllen das aus.</li></ol>`,"punkte rangliste sieger preis"]},
+{id:"money",c:"home",plus:1,
+en:["Grocery budget and event costs",`<ol class=steps><li>In ${p("Family › General")}, set the family's currency and a monthly grocery budget (0 hides it).</li><li>Today and the shopping list show what's left this month: on track, getting tight or over.</li><li>Events can carry a cost (${p("Add cost")}), and Fruitbowl adds them up per year.</li></ol>`,"budget geld costs club fees spending"],
+de:["Einkaufsbudget und Terminkosten",`<ol class=steps><li>Leg unter ${p("Familie › Allgemein")} die Währung der Familie und ein monatliches Einkaufsbudget fest (0 blendet es aus).</li><li>Heute und die Einkaufsliste zeigen, was in diesem Monat übrig ist: im Plan, wird knapp oder drüber.</li><li>Termine können Kosten haben (${p("Kosten hinzufügen")}), Fruitbowl rechnet sie pro Jahr zusammen.</li></ol>`,"budget geld kosten verein beitrag ausgaben"]},
+{id:"reminders",c:"home",
+en:["Quick reminders",`<ul><li>On an event, tap the bell (${p("Remind…")}) and choose when.</li><li>In the calendar, tap a day and ${p("Add reminder for this day")}.</li><li>Or ask Siri: "Remind me in Fruitbowl".</li></ul><p>Reminders for yourself are free; reminding the whole family is part of Plus.</p>`,"alarm notification erinnerung bell"],
+de:["Schnelle Erinnerungen",`<ul><li>Tippe bei einem Termin auf die Glocke (${p("Erinnern …")}) und wähle wann.</li><li>Tippe im Kalender auf einen Tag und ${p("Erinnerung für diesen Tag")}.</li><li>Oder sag zu Siri: „Erinnere mich in Fruitbowl“.</li></ul><p>Erinnerungen für dich selbst sind kostenlos; die ganze Familie erinnern gehört zu Plus.</p>`,"alarm mitteilung erinnerung glocke"]},
+{id:"inbox",c:"home",pop:1,
+en:["Turn a school email into events",`<ol class=steps><li>Copy the message from Mail, WhatsApp or the school app.</li><li>On Today, tap the ${p("Family inbox")} tray, then <b>Paste</b> and ${p("Read message")}.</li><li>Untick what you don't want, then tap <b>Add</b>.</li></ol><p>Even quicker: in Mail, tap Share → Fruitbowl. The message is read on your phone by Apple Intelligence; nothing is sent anywhere. Without Plus, 3 readings a month are free.</p><p>The inbox also collects invitations and answers from connected families and requests from kids. A red number shows how many wait.</p>`,"email letter elternbrief ai parse paste share"],
+de:["Aus einem Elternbrief Termine machen",`<ol class=steps><li>Kopier die Nachricht aus Mail, WhatsApp oder der Schul-App.</li><li>Tippe auf Heute auf das Fach ${p("Familien-Posteingang")}, dann <b>Einfügen</b> und ${p("Nachricht lesen")}.</li><li>Nimm die Haken weg, die du nicht willst, und tippe auf <b>Hinzufügen</b>.</li></ol><p>Noch schneller: in Mail auf Teilen → Fruitbowl. Die Nachricht wird auf deinem Handy von Apple Intelligence gelesen; nichts wird verschickt. Ohne Plus sind 3 Lesungen im Monat frei.</p><p>Der Posteingang sammelt auch Einladungen und Antworten verbundener Familien und Anfragen von Kindern. Eine rote Zahl zeigt, wie viele warten.</p>`,"mail brief elternbrief ki einfügen teilen"]},
+{id:"messages",c:"home",
+en:["Send a family message",`<ol class=steps><li>On Today, tap ${p("Send a message")}.</li><li>Choose one person or everyone and write a short note.</li></ol><p>It arrives as a notification and stays at the top of the kid view.</p>`,"note chat text kid"],
+de:["Eine Familiennachricht senden",`<ol class=steps><li>Tippe auf Heute auf ${p("Nachricht senden")}.</li><li>Wähle eine Person oder alle und schreib eine kurze Nachricht.</li></ol><p>Sie kommt als Mitteilung an und bleibt oben in der Kinderansicht.</p>`,"notiz chat text kind"]},
+// ---------- people
+{id:"roles",c:"people",
+en:["Organizer, managers, adults and kids",`<ul><li>The <b>organizer</b> started the family and confirms who's who.</li><li>A <b>manager</b> has the same rights in the app. Open the adult in ${p("Family")} and make them a manager.</li><li><b>Adults</b> can add and change events, lists and chores.</li><li><b>Kids</b> see a simple view on their own device.</li></ul><p>Only the organizer and managers change family settings.</p>`,"permissions rights admin parent"],
+de:["Organisator, Verwalter, Erwachsene und Kinder",`<ul><li>Der <b>Organisator</b> hat die Familie angelegt und bestätigt, wer wer ist.</li><li>Ein <b>Verwalter</b> hat in der App dieselben Rechte. Öffne den Erwachsenen unter ${p("Familie")} und mach ihn zum Verwalter.</li><li><b>Erwachsene</b> können Termine, Listen und Aufgaben anlegen und ändern.</li><li><b>Kinder</b> sehen auf ihrem eigenen Gerät eine einfache Ansicht.</li></ul><p>Nur Organisator und Verwalter ändern die Familieneinstellungen.</p>`,"rechte admin eltern"]},
+{id:"outside",c:"people",plus:1,
+en:["Grandparents, nanny and babysitters",`<ol class=steps><li>In ${p("Family")}, tap ${p("Add an outside person")}.</li><li>Choose what they see: whose events, which event types, only as busy, the shopping list, chores, emergency info, and whether they can tick things. Optional: until a date.</li><li>Send them their own invitation. They see only what you picked, and you can hand an event to them.</li></ol>`,"guest oma opa nanny babysitter limited access"],
+de:["Großeltern, Nanny und Babysitter",`<ol class=steps><li>Tippe unter ${p("Familie")} auf ${p("Außenstehende Person hinzufügen")}.</li><li>Wähle, was sie sieht: wessen Termine, welche Arten, nur als beschäftigt, Einkaufsliste, Aufgaben, Notfall-Infos, und ob sie abhaken darf. Auf Wunsch bis zu einem Datum.</li><li>Schick ihr ihre eigene Einladung. Sie sieht nur, was du gewählt hast, und du kannst ihr Termine übergeben.</li></ol>`,"gast oma opa nanny babysitter eingeschränkt"]},
+{id:"connected",c:"people",pop:1,
+en:["Connect with another family",`<p>Friends, the other parent's home, a carpool family: each family keeps its own Fruitbowl and picks which events the other sees. Nobody joins anyone's family.</p><ol class=steps><li>Open ${p("Family › Connected families")} and tap ${p("Connect with another family")}.</li><li>They scan your code (${p("Scan their code")}) or open the link you send, then tap <b>Connect</b>.</li><li>Nothing is shared yet. Tap them and ${p("Choose what they can see")}: which event types are shared automatically, for whom, and ${p("Only show as busy")} if you like.</li><li>Their shared events appear in your calendar in their own colour, read-only.</li></ol><p>Ask them to drive, or use ${p("Plan it together")} for a joint event where everyone answers Coming, Maybe or Can't come and says what they'll bring. ${p("Pause my sharing")} or ${p("End connection")} at any time.</p>`,"carpool friends co-parent other family link qr share rides"],
+de:["Mit einer anderen Familie verbinden",`<p>Freunde, das Zuhause des anderen Elternteils, eine Fahrgemeinschaft: Jede Familie behält ihr eigenes Fruitbowl und wählt, welche Termine die andere sieht. Niemand tritt einer fremden Familie bei.</p><ol class=steps><li>Öffne ${p("Familie › Verbundene Familien")} und tippe auf ${p("Mit einer anderen Familie verbinden")}.</li><li>Sie scannen deinen Code (${p("Ihren Code scannen")}) oder öffnen den Link, den du schickst, und tippen auf <b>Verbinden</b>.</li><li>Noch wird nichts geteilt. Tippe auf sie und ${p("Wähle, was sie sehen")}: welche Arten automatisch geteilt werden, für wen, und auf Wunsch ${p("Nur als „Beschäftigt“ zeigen")}.</li><li>Ihre geteilten Termine erscheinen in deinem Kalender in ihrer eigenen Farbe, nur zum Lesen.</li></ol><p>Bitte sie zu fahren, oder nutze ${p("Gemeinsam planen")} für einen gemeinsamen Termin, bei dem alle mit Kommen, Vielleicht oder Kann nicht antworten und sagen, was sie mitbringen. ${p("Mein Teilen pausieren")} oder ${p("Verbindung beenden")} geht jederzeit.</p>`,"fahrgemeinschaft freunde getrennt andere familie link qr teilen"]},
+{id:"places",c:"people",
+en:["Places and maps",`<ol class=steps><li>Save places you use often in ${p("Family › Places")}, or tap "Save as a place" on an event.</li><li>Choose Google Maps or Apple Maps under ${p("Open places in")} on the same page. Your home and second home are at the top.</li><li>"Open in Google Maps" on an event shows the whole route with pickups.</li></ol>`,"address location map google apple"],
+de:["Orte und Karten",`<ol class=steps><li>Speicher häufige Orte unter ${p("Familie › Orte")} oder tippe bei einem Termin auf „Als Ort speichern“.</li><li>Wähle Google Maps oder Apple Karten unter ${p("Orte öffnen in")} auf derselben Seite. Euer Zuhause und das zweite Zuhause stehen ganz oben.</li><li>„In Google Maps öffnen“ bei einem Termin zeigt die ganze Route mit Abholungen.</li></ol>`,"adresse standort karte google apple"]},
+{id:"emergency",c:"people",
+en:["Emergency info",`<p>Allergies, the doctor, important numbers: write them in ${p("Family › Emergency info")}. Outside people see them only if you allow it.</p>`,"allergy doctor phone numbers notfall"],
+de:["Notfall-Infos",`<p>Allergien, Kinderarzt, wichtige Nummern: trag sie unter ${p("Familie › Notfall-Infos")} ein. Außenstehende sehen sie nur, wenn du es erlaubst.</p>`,"allergie arzt telefonnummern notfall"]},
+// ---------- devices
+{id:"kid-device",c:"devices",pop:1,
+en:["Set up a kid's phone or iPad",`<p>First add the child in ${p("Family")} and mark them as <b>Kid</b>. A kid without a device needs nothing more. For their own device, it depends on whose Apple Account it is signed in with:</p><ol class=steps><li><b>Your Apple Account</b> (a family iPad, or a phone you set up for them): Fruitbowl already knows your family and shows ${p("This is you")} under ${p("Family › This device")}. Tap ${p("Set up for a kid")} and pick the child.</li><li><b>The child's own Apple Account</b>: send them the family's invitation link (${p("Family › Sharing & invitations")}) and open it on their device. Then pick the child under ${p("Family › This device › This device belongs to")}. Kids need no OK.</li></ol><p>Either way the device opens in the ${p("Simple kid view")}: messages, today with "Dad takes you" and what to pack, their jobs and the contest.</p><p>To leave the kid view, a grown-up allows it from their own phone under ${p("Family › Requests")}. Without a connection, read the kid the unlock code shown there.</p><p class=tip><b>In the app:</b> ${p("Family › Help › Guides › Set up a kid's phone or iPad")} walks you through it.</p>`,"child iphone ipad kid mode parental lock unlock code apple account family sharing"],
+de:["Handy oder iPad für ein Kind einrichten",`<p>Leg das Kind zuerst unter ${p("Familie")} an und markiere es als <b>Kind</b>. Ein Kind ohne eigenes Gerät braucht sonst nichts. Für sein eigenes Gerät kommt es darauf an, mit wessen Apple Account es angemeldet ist:</p><ol class=steps><li><b>Dein Apple Account</b> (ein Familien-iPad oder ein Handy, das du ihm eingerichtet hast): Fruitbowl kennt eure Familie schon und zeigt unter ${p("Familie › Dieses Gerät")} ${p("Das bist du")}. Tippe auf ${p("Für ein Kind einrichten")} und wähle das Kind.</li><li><b>Ein eigener Apple Account des Kindes</b>: Schick ihm den Einladungslink der Familie (${p("Familie › Teilen & Einladungen")}) und öffne ihn auf seinem Gerät. Wähle das Kind dann unter ${p("Familie › Dieses Gerät › Dieses Gerät gehört")}. Bei Kindern braucht es kein OK.</li></ol><p>So oder so öffnet das Gerät die ${p("Einfache Kinderansicht")}: Nachrichten, heute mit „Papa bringt dich“ und was mit muss, die eigenen Aufgaben und den Wettbewerb.</p><p>Zum Verlassen der Kinderansicht erlaubt ein Erwachsener das auf seinem Handy unter ${p("Familie › Anfragen")}. Ohne Verbindung liest du dem Kind den dort angezeigten Code vor.</p><p class=tip><b>In der App:</b> ${p("Familie › Hilfe › Schritt für Schritt › Handy oder iPad für ein Kind einrichten")} führt dich durch.</p>`,"kind iphone ipad kindermodus sperre code apple account familienfreigabe"]},
+{id:"kitchen",c:"devices",plus:1,
+en:["The kitchen display",`<ol class=steps><li>On the iPad for the kitchen, open ${p("Family › This device")} and switch on ${p("Shared kitchen display")}: nobody is "me" there, so no private to-dos show.</li><li>On Today, tap ${p("Kitchen display")}. It stays bright and comes back after the iPad locks.</li><li>${p("Family › Displays › Show the contest board")} sets how often it switches to the contest. The trophy button switches right away.</li><li>Leaving needs Face ID, the passcode or "Ask a grown-up".</li></ol><p>Without Plus the kitchen display runs 10 minutes a day.</p>`,"ipad fridge wall board skylight always on"],
+de:["Die Küchenanzeige",`<ol class=steps><li>Öffne auf dem iPad für die Küche ${p("Familie › Dieses Gerät")} und schalte ${p("Gemeinsames Küchendisplay")} ein: Dort ist niemand „ich“, also erscheinen keine privaten To-dos.</li><li>Tippe auf Heute auf ${p("Küchenanzeige")}. Sie bleibt hell und kommt nach dem Sperren des iPads zurück.</li><li>${p("Familie › Anzeigen › Wettbewerbstafel zeigen")} legt fest, wie oft sie zum Wettbewerb wechselt. Der Pokal-Knopf wechselt sofort.</li><li>Zum Verlassen braucht es Face ID, den Code oder „Einen Erwachsenen fragen“.</li></ol><p>Ohne Plus läuft die Küchenanzeige 10 Minuten am Tag.</p>`,"ipad kühlschrank wand tafel immer an"]},
+{id:"watch",c:"devices",plus:1,
+en:["Apple Watch and widgets",`<ul><li>The Watch shows today and tomorrow (tap an event to tick off what to bring), dinner, the shopping list (tick or dictate), chores with yours first, and this week's scores.</li><li>Add Fruitbowl widgets to your Home Screen or Watch face the usual way: touch and hold, then Edit → Add widget.</li></ul>`,"watch complication home screen widget wrist"],
+de:["Apple Watch und Widgets",`<ul><li>Die Watch zeigt heute und morgen (tippe auf einen Termin, um abzuhaken, was mit muss), das Abendessen, die Einkaufsliste (abhaken oder diktieren), Aufgaben mit deinen zuerst und den Punktestand der Woche.</li><li>Fruitbowl-Widgets fügst du wie gewohnt hinzu: Home-Bildschirm oder Zifferblatt gedrückt halten, dann Bearbeiten → Widget hinzufügen.</li></ul>`,"watch komplikation home bildschirm widget handgelenk"]},
+{id:"siri",c:"devices",
+en:["Siri and Shortcuts",`<p>Say for example:</p><ul><li>"Add to the Fruitbowl shopping list"</li><li>"What's on in Fruitbowl" or "What does Leo have on in Fruitbowl"</li><li>"When do we have to leave in Fruitbowl"</li><li>"Who's taking Ella in Fruitbowl"</li><li>"Add a to-do to Fruitbowl", "Remind me in Fruitbowl"</li><li>"I did the dishwasher in Fruitbowl", "Who's winning in Fruitbowl"</li></ul><p>All of them are also in the Shortcuts app, with "Pick from my calendars".</p>`,"voice shortcuts hey siri dictation"],
+de:["Siri und Kurzbefehle",`<p>Sag zum Beispiel:</p><ul><li>„Zur Fruitbowl Einkaufsliste hinzufügen“</li><li>„Was steht in Fruitbowl an“ oder „Was hat Leo in Fruitbowl vor“</li><li>„Wann müssen wir laut Fruitbowl los“</li><li>„Wer bringt Ella in Fruitbowl“</li><li>„Ein To-do in Fruitbowl hinzufügen“, „Erinnere mich in Fruitbowl“</li><li>„Ich habe Spülmaschine in Fruitbowl erledigt“, „Wer führt in Fruitbowl“</li></ul><p>Alle stehen auch in der Kurzbefehle-App, dazu „Aus meinen Kalendern wählen“.</p>`,"sprache kurzbefehle hey siri diktat"]},
+// ---------- help
+{id:"plus",c:"help",
+en:["Fruitbowl Plus",`<ol class=steps><li>Open ${p("Family › Fruitbowl Plus")} to see your trial, what's included and the plans.</li><li>One purchase unlocks Plus for everyone in the family, also through Apple Family Sharing.</li><li>New phone? Tap ${p("Restore purchases")}.</li></ol><p>Subscriptions renew until you cancel in iOS Settings → Apple Account → Subscriptions. When Plus ends, everything your family made stays.</p>`,"subscription price trial buy abo cancel restore"],
+de:["Fruitbowl Plus",`<ol class=steps><li>Öffne ${p("Familie › Fruitbowl Plus")}, um deine Testphase, den Umfang und die Tarife zu sehen.</li><li>Ein Kauf schaltet Plus für alle in der Familie frei, auch über die Apple-Familienfreigabe.</li><li>Neues Handy? Tippe auf ${p("Käufe wiederherstellen")}.</li></ol><p>Abos verlängern sich, bis du sie in den iOS-Einstellungen → Apple Account → Abonnements kündigst. Wenn Plus endet, bleibt alles, was deine Familie angelegt hat.</p>`,"abo preis testphase kaufen kündigen wiederherstellen"]},
+{id:"deleted",c:"help",
+en:["Get back something deleted",`<p>Open ${p("Family › General › Recently deleted")}. It lists what was removed on this device in the last 14 days, and why. Tap ${p("Restore")} for events, people, shopping items and event types.</p>`,"undo restore trash lost missing vanished"],
+de:["Gelöschtes zurückholen",`<p>Öffne ${p("Familie › Allgemein › Zuletzt gelöscht")}. Dort steht, was auf diesem Gerät in den letzten 14 Tagen entfernt wurde, und warum. Tippe auf ${p("Wiederherstellen")} für Termine, Personen, Einkaufsartikel und Terminarten.</p>`,"rückgängig wiederherstellen papierkorb verloren weg"]},
+{id:"leave-family",c:"help",
+en:["Leave a family or stop sharing",`<ul><li>As organizer, ${p("Family › Sharing & invitations › Stop sharing")} ends sharing. Your data stays with you.</li><li>As a member, ${p("Leave this family")}. Then choose ${p("Keep a copy")} as your own family, or remove it from this device and your iCloud. Private to-dos always stay.</li></ul>`,"quit exit stop remove separate"],
+de:["Familie verlassen oder Teilen beenden",`<ul><li>Als Organisator beendet ${p("Familie › Teilen & Einladungen › Teilen beenden")} das Teilen. Deine Daten bleiben bei dir.</li><li>Als Mitglied tippst du auf ${p("Familie verlassen")}. Dann wähle ${p("Kopie behalten")} als eigene Familie, oder entferne sie von diesem Gerät und aus deinem iCloud. Private To-dos bleiben immer.</li></ul>`,"verlassen austreten beenden entfernen"]},
+{id:"privacy",c:"help",
+en:["Your data and privacy",`<p>No accounts, no ads, no tracking. Your family's data lives on your devices and in your own iCloud, shared only with the people you invite. Messages and photos you import are read on your phone. Details are in the <a href="https://mika-84.github.io/fruitbowl-pages/privacy/">privacy policy</a> and in ${p("Family › About & privacy")}.</p>`,"gdpr dsgvo data icloud tracking safe"],
+de:["Deine Daten und Datenschutz",`<p>Keine Konten, keine Werbung, kein Tracking. Die Daten deiner Familie liegen auf euren Geräten und in eurem eigenen iCloud, geteilt nur mit den Personen, die du einlädst. Importierte Nachrichten und Fotos werden auf deinem Handy gelesen. Mehr in der <a href="https://mika-84.github.io/fruitbowl-pages/privacy/">Datenschutzerklärung</a> und unter ${p("Familie › Über die App & Datenschutz")}.</p>`,"dsgvo daten icloud tracking sicher"]},
+{id:"trouble",c:"help",pop:1,
+en:["Something doesn't show on the other phone",`<ol class=steps><li>Check that both phones are signed in to iCloud and iCloud Drive is on (iOS Settings → your name → iCloud).</li><li>Open Fruitbowl on both phones; it syncs when it opens and every few seconds while it's open.</li><li>For a connected family, tap them in ${p("Family › Connected families")} and use ${p("Sync now")}. Still wrong? ${p("Send details")} from both phones to mika84-dev@outlook.com.</li><li>A timetable read wrongly? In the import review, tap "Send reader details".</li></ol>`,"sync not working missing icloud problem bug support"],
+de:["Etwas erscheint nicht auf dem anderen Handy",`<ol class=steps><li>Prüf, dass beide Handys bei iCloud angemeldet sind und iCloud Drive an ist (iOS-Einstellungen → dein Name → iCloud).</li><li>Öffne Fruitbowl auf beiden Handys; es gleicht beim Öffnen ab und alle paar Sekunden, solange es offen ist.</li><li>Bei einer verbundenen Familie tippst du sie unter ${p("Familie › Verbundene Familien")} an und nutzt ${p("Jetzt abgleichen")}. Immer noch falsch? ${p("Details senden")} von beiden Handys an mika84-dev@outlook.com.</li><li>Stundenplan falsch gelesen? Tippe in der Import-Prüfung auf „Lesedetails senden“.</li></ol>`,"abgleich geht nicht fehlt icloud problem fehler support"]},
+{id:"feedback",c:"help",
+en:["Ideas, questions and bugs",`<p>Open ${p("Family › About & privacy › Product improvement")} to send an idea, vote on what comes next or rate Fruitbowl. Or write to mika84-dev@outlook.com. Every message is read.</p>`,"contact support email idea wish feature"],
+de:["Ideen, Fragen und Fehler",`<p>Öffne ${p("Familie › Über die App & Datenschutz › Produktverbesserung")}, um eine Idee zu schicken, über Neues abzustimmen oder Fruitbowl zu bewerten. Oder schreib an mika84-dev@outlook.com. Jede Nachricht wird gelesen.</p>`,"kontakt support mail idee wunsch funktion"]}
+];
+
+/* ---------- state + rendering ---------- */
+let lang;
+try{lang=localStorage.getItem("fb-help-lang")}catch(e){}
+if(lang!=="en"&&lang!=="de")lang=(navigator.language||"en").toLowerCase().startsWith("de")?"de":"en";
+let spot="today";
+const $=i=>document.getElementById(i);
+const strip=h=>h.replace(/<[^>]+>/g," ");
+
+function renderPhone(){
+  const S=SPOT[lang];
+  const shown=TABS.some(t=>t[0]===spot)?spot:"today";
+  $("tb").innerHTML=TOP.map(([k,i])=>`<button type="button" class="hot${spot===k?"":" pulse"}" data-s="${k}" aria-pressed="${spot===k}" aria-label="${S[k].t}">${svg(i)}</button>`).join("");
+  $("st").textContent=S[shown].t;
+  $("sc").innerHTML=S[shown].s.map(([a,b])=>`<div class="mc"><b>${a}</b><br>${b}</div>`).join("");
+  $("tabs").innerHTML=TABS.map(([k,i])=>`<button type="button" data-s="${k}" aria-pressed="${spot===k}">${svg(i)}${S[k].n}</button>`).join("");
+  const s=S[spot];
+  $("info").innerHTML=`<p class="k">${s.k}</p><h3>${s.t}</h3><p>${s.p}</p>${s.l?`<ul>${s.l.map(x=>`<li>${x}</li>`).join("")}</ul>`:""}<p style="margin-top:12px"><a href="#${s.g}" data-open="${s.g}">${UI[lang].open} →</a></p><p class="hint">${UI[lang].tapHint}</p>`;
+}
+
+function renderGuides(){
+  const U=UI[lang];
+  $("nav").innerHTML=CATS.map(([id,t])=>`<a href="#cat-${id}">${t[lang][0]}</a>`).join("")+`<a href="#plus-info">Plus</a>`;
+  $("guides").innerHTML=CATS.map(([cid,t])=>`<section class="cat" id="cat-${cid}" data-cat="${cid}"><h2>${t[lang][0]}</h2><p>${t[lang][1]}</p><div class="grid">${
+    G.filter(g=>g.c===cid).map(g=>`<details class="g" id="${g.id}" data-id="${g.id}"><summary><span>${g[lang][0]}</span>${g.plus?`<span class="badge">${U.plus}</span>`:""}</summary><div class="body">${g[lang][1]}<button type="button" class="share" data-copy="${g.id}">${U.copy}</button></div></details>`).join("")
+  }</div></section>`).join("");
+  $("popular").innerHTML=G.filter(g=>g.pop).slice(0,6).map(g=>`<a href="#${g.id}" data-open="${g.id}">${g[lang][0]}</a>`).join("");
+  $("none").textContent=U.none;
+  $("plusgrid").innerHTML=U.prices.map(([pr,n],i)=>`<div class="price"><span>${n}</span><b>${pr}</b><span>${[U.year,U.month,U.once][i]}</span></div>`).join("")+
+    `<div class="price" style="grid-column:1/-1"><ul style="margin:0;padding-inline-start:20px;columns:2 260px">${PLUSLIST[lang].map(x=>`<li>${x}</li>`).join("")}</ul></div>`;
+}
+
+function applyLang(){
+  document.documentElement.lang=lang;
+  for(const b of ["en","de"])$("l-"+b).setAttribute("aria-pressed",String(lang===b));
+  document.querySelectorAll("[data-t]").forEach(e=>{const v=UI[lang][e.dataset.t];if(v)e.textContent=v});
+  $("q").placeholder=UI[lang].ph;
+  renderPhone();renderGuides();filter();openHash(false);
+}
+
+function filter(){
+  const q=$("q").value.trim().toLowerCase();
+  let any=0;
+  document.querySelectorAll("details.g").forEach(d=>{
+    const g=G.find(x=>x.id===d.dataset.id);
+    const hay=(g[lang][0]+" "+strip(g[lang][1])+" "+g[lang][2]+" "+g.en[2]).toLowerCase();
+    const hit=!q||q.split(/\s+/).every(w=>hay.includes(w));
+    d.hidden=!hit;if(hit)any++;
+    if(q&&hit&&q.length>2)d.open=true;
+  });
+  document.querySelectorAll("section.cat").forEach(s=>s.hidden=!s.querySelector("details.g:not([hidden])"));
+  $("none").style.display=any?"none":"block";
+}
+
+function openGuide(id,scroll){
+  const d=$(id);if(!d||d.tagName!=="DETAILS")return;
+  if(d.hidden){$("q").value="";filter()}
+  d.open=true;
+  if(scroll)d.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
+}
+function openHash(scroll){const h=location.hash.slice(1);if(h&&G.some(g=>g.id===h))openGuide(h,scroll)}
+
+document.addEventListener("click",e=>{
+  const s=e.target.closest("[data-s]");
+  if(s){spot=s.dataset.s;renderPhone();return}
+  const o=e.target.closest("[data-open]");
+  if(o){e.preventDefault();history.replaceState(null,"","#"+o.dataset.open);openGuide(o.dataset.open,true);return}
+  const c=e.target.closest("[data-copy]");
+  if(c){const url=location.href.split("#")[0]+"#"+c.dataset.copy;
+    navigator.clipboard?.writeText(url).then(()=>{c.textContent=UI[lang].copied;setTimeout(()=>c.textContent=UI[lang].copy,1600)}).catch(()=>{history.replaceState(null,"","#"+c.dataset.copy)});}
+});
+$("l-en").addEventListener("click",()=>{lang="en";try{localStorage.setItem("fb-help-lang",lang)}catch(e){};applyLang()});
+$("l-de").addEventListener("click",()=>{lang="de";try{localStorage.setItem("fb-help-lang",lang)}catch(e){};applyLang()});
+$("q").addEventListener("input",filter);
+addEventListener("hashchange",()=>openHash(true));
+addEventListener("claude:export",e=>e.detail.setRows("#guides",G.map(g=>({Topic:CATS.find(c=>c[0]===g.c)[1][lang][0],Guide:g[lang][0],Plus:g.plus?"Plus":"",Steps:strip(g[lang][1]).replace(/\s+/g," ").trim()}))));
+applyLang();
+openHash(true);
+}
+</script>
+</body>
+</html>
